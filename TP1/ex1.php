@@ -60,29 +60,37 @@ if (isset($_POST['message'],$_POST['OK'])){
 
 ?>
 
-
-
-
-
 <h2>Tableau en PHP </h2>
 
-<?PHP
 
-$tab[]='bonjour';
-$tab[]='bye';
+<?php
+
+// Création d'un tableau vide et ajout de deux éléments
+// PHP attribue automatiquement les indices numériques (0, 1...)
+$tab[] = 'bonjour';
+$tab[] = 'bye';
+
+// Affichage du tableau dans un format lisible
+// La balise <pre> conserve les espaces et les retours à la ligne
 echo "<pre>";
 print_r($tab);
 echo "</pre>";
 
-$tab2=array(0=>"toto",1=>"titi","tata"=>"tata");
 
+// Création d'un tableau avec des indices et des valeurs définis manuellement
+// La syntaxe est : indice => valeur
+$tab2 = array(
+        0 => "toto",       // Indice numérique 0
+        1 => "titi",       // Indice numérique 1
+        "tata" => "tata"   // Clé textuelle "tata"
+);
 
+// Affichage du deuxième tableau
 echo "<pre>";
 print_r($tab2);
 echo "</pre>";
 
-
-
 ?>
+
 </body>
 </html> 
