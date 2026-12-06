@@ -90,6 +90,13 @@ echo "<pre>";
 print_r($tab2);
 echo "</pre>";
 
+$tab3 = array(); //Tableau vide
+echo "<pre>";
+print_r($tab3);
+
+$tab4 = array("Messi","Neymar","1",2,3,4,5,6,7,8,9); // j'aurais aussi pu faire $tab4 = ["Messi","Neymar" ... ,8,9]
+echo "<pre>";
+print_r($tab4);
 ?>
 
 </body>
