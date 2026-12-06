@@ -12,12 +12,7 @@
 <h1> Première page Web PHP </h1>
 
 <?php
-
-echo "<p> Bonjour tout le monde </p>";
-
-
-
-
+echo "<p> Bonjour tout le monde </p>"
 ?>
 
 
