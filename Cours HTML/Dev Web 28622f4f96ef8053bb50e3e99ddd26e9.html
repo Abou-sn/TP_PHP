@@ -1,0 +1,1027 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Dev Web</title><meta name="data-notion-page-icon" content="🌐"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8C%90%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="28622f4f-96ef-8053-bb50-e3e99ddd26e9" class="page sans" data-notion-page-icon="🌐"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🌐"></span></div><h1 class="page-title" dir="auto">Dev Web</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Date de création</th><td><time datetime="2025-10-08T13:45">8 octobre 2025 13:45</time></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Matière</th><td><span class="selected-value select-value-color-purple">Informatique</span></td></tr><tr class="property-row property-row-email"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/username_gray.svg" style="width:14px;height:14px;display:block"/></span>Professeur</th><td><a href="hoguin@iut-velizy.uvsq.fr" class="url-value">hoguin@iut-velizy.uvsq.fr</a></td></tr></tbody></table></header><div class="page-body"><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="5354d84d-3105-4fd4-a2a8-b936881d88be" style="display:inline-block"><strong>Introduction au Développement Web</strong></h1></summary><div class="indented"><p id="29422f4f-96ef-8062-939e-c50e9dcb91ae" class="" dir="auto">Découvrez l&#x27;histoire et les fondamentaux du HTML, le langage qui structure le web moderne.</p><h2 id="f7f7aac5-d829-4622-8b31-107633187684" class="" dir="auto">📜 Histoire du HTML</h2><p id="b20b21b6-824b-40d1-b950-5d8e9fc32dbe" class="" dir="auto"><strong>HTML</strong> (<em>HyperText Markup Language</em>) est le langage de balisage qui structure le contenu des pages web.</p><h3 id="1231c89a-d04f-4660-9547-ee00b4320c78" class="" dir="auto">Origine et créateur</h3><p id="f848b193-535b-462e-80c7-82a49365f972" class="" dir="auto">Créé entre <strong>1991 et 1993</strong> par <a href="https://fr.wikipedia.org/wiki/Tim_Berners-Lee">**Tim Berners-Lee**</a>, un informaticien britannique travaillant au CERN. Le HTML est un <strong>langage de balises</strong> permettant de structurer et organiser l&#x27;information sur le web.</p><p id="077a392a-2d15-400d-ad51-9dede306aa68" class="" dir="auto">Tim Berners-Lee a quitté le MIT pour fonder le <strong>W3C</strong> (World Wide Web Consortium), une organisation visant à normaliser les technologies web et assurer leur évolution.</p><h3 id="2be22f4f-96ef-8079-9156-dd10042d8a21" class="" dir="auto"><strong>W3C (World Wide Web Consortium)</strong></h3><ul id="2be22f4f-96ef-809c-9417-c98e900d4e63" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Organisation internationale</strong> qui crée et maintient les standards du Web.</li></ul><ul id="2be22f4f-96ef-80af-867b-da557b4051c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Responsable de normes comme <strong>HTML</strong>, <strong>CSS</strong>, <strong>SVG</strong>, <strong>XML</strong>, <strong>HTTP APIs</strong>, etc.<p id="2be22f4f-96ef-8042-8ecf-e0f9f1be444d" class="" dir="auto">➡️ Le W3C = <strong>l’organisme qui définit les règles du Web</strong>.</p></li></ul><h3 id="2be22f4f-96ef-80ad-bea2-f60577a019d4" class="" dir="auto"><strong>WCAG (Web Content Accessibility Guidelines)</strong></h3><ul id="2be22f4f-96ef-80e3-9f47-c6d42805bb29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ensemble de <strong>règles d’accessibilité</strong> créées <strong>par</strong> le W3C.</li></ul><ul id="2be22f4f-96ef-808d-9e78-d73de744c58e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sert à rendre les sites utilisables par tout le monde (malvoyants, handicap moteur, etc.).</li></ul><ul id="2be22f4f-96ef-803b-91a1-f79ead699413" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Divisées en niveaux : <strong>A, AA, AAA</strong>.<p id="2be22f4f-96ef-8064-a6aa-f5d10a8abf50" class="" dir="auto">➡️ Les WCAG = <strong>un document de recommandations produit par le W3C</strong>.</p></li></ul><h3 id="bd8fc939-1472-4936-86af-9b28540377af" class="" dir="auto">Exemple de structure HTML de base</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="61d96fcd-114d-47b8-93a2-33adc5e2c2dd" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ma première page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Bienvenue !&lt;/h1&gt;
+    &lt;p&gt;Ceci est un paragraphe en HTML.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="e49a224c-4bcc-4c17-b75d-c783aa7f2a12" style="display:inline-block">🌐 Navigateurs et Moteurs de Rendu</h2></summary><div class="indented"><p id="aede456f-4391-487a-8b4d-ef4ca48a996b" class="" dir="auto">Une page web est affichée via un <strong>navigateur</strong> qui utilise un <strong>moteur de rendu</strong> pour interpréter le code HTML et l&#x27;afficher à l&#x27;écran.</p><h3 id="064021ac-0df4-4616-9914-6f6af65aa90f" class="" dir="auto">Principaux moteurs de rendu</h3><ul id="b64f2eca-aef4-4395-aa0f-4aedea839b4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Gecko</strong> → Firefox</li></ul><ul id="6cfa7ab0-84af-4c32-b1d6-ce440aaf2a9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>WebKit</strong> → Safari</li></ul><ul id="f9b931f8-adb5-499a-9f69-1aac173e7f96" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Blink</strong> → Chrome, Brave, Edge, Opera</li></ul><h3 id="98d85090-6545-4eae-93d8-69eda2279d5a" class="" dir="auto">Exemple de balises courantes</h3><pre id="79bd31f3-6342-4dee-bcf9-26739c246038" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!-- Titres --&gt;
+&lt;h1&gt;Titre principal&lt;/h1&gt;
+&lt;h2&gt;Sous-titre&lt;/h2&gt;
+
+&lt;!-- Paragraphe --&gt;
+&lt;p&gt;Un paragraphe de texte.&lt;/p&gt;
+
+&lt;!-- Lien hypertexte --&gt;
+&lt;a href=&quot;https://example.com&quot;&gt;Visitez ce site&lt;/a&gt;
+
+&lt;!-- Image --&gt;
+&lt;img src=&quot;image.jpg&quot; alt=&quot;Description de l&#x27;image&quot;&gt;
+
+&lt;!-- Liste --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Premier élément&lt;/li&gt;
+    &lt;li&gt;Deuxième élément&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="42c70085-bdc1-4101-a2da-f32ebb879a08" style="display:inline-block">📅 Chronologie du Web</h2></summary><div class="indented"><table id="b0a00af4-534c-4092-947e-c1dc953e4329" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="dd59a12f-a2c2-4a6e-b6ef-6ef8623d88c8" dir="ltr"><th id=";:t^" class="simple-table-header-color simple-table-header">Année</th><th id="=[Wd" class="simple-table-header-color simple-table-header">Événement</th></tr></thead><tbody><tr id="f179f9de-dc3b-4fb0-a17d-0db24d5b5cf3" dir="ltr"><td id=";:t^" class=""><strong>1993</strong></td><td id="=[Wd" class="">Lancement de <strong>Mosaic</strong>, le premier navigateur grand public (évoluera vers Netscape)</td></tr><tr id="8da3c48c-0163-4616-a661-7685ea4766bd" dir="ltr"><td id=";:t^" class=""><strong>1994</strong></td><td id="=[Wd" class="">Invention des <strong>cookies</strong> et ouverture du code source de Netscape → naissance de <strong>Mozilla</strong></td></tr><tr id="6c975710-1041-436f-a952-93bcd2ddec40" dir="ltr"><td id=";:t^" class=""><strong>1995-96</strong></td><td id="=[Wd" class="">HTML 2 + apparition du <strong>CSS</strong></td></tr><tr id="0817b01a-4eff-4a8d-9e37-b102dd6e6397" dir="ltr"><td id=";:t^" class=""><strong>1997</strong></td><td id="=[Wd" class=""><strong>HTML 4</strong></td></tr><tr id="6afa0c15-205e-487b-b483-824232785e11" dir="ltr"><td id=";:t^" class=""><strong>2002-03</strong></td><td id="=[Wd" class="">Lancement de <strong>Firefox</strong></td></tr><tr id="3a915123-ee44-45f9-b1f7-9394e28044b4" dir="ltr"><td id=";:t^" class=""><strong>2005</strong></td><td id="=[Wd" class="">Lancement d&#x27;<strong>Opera</strong></td></tr><tr id="89678133-6f69-4ed9-89c3-47e8c2e25baa" dir="ltr"><td id=";:t^" class=""><strong>2008</strong></td><td id="=[Wd" class="">Lancement de <strong>Chrome</strong> et d&#x27;<strong>Android v1</strong></td></tr><tr id="58f3c8f8-8af2-49ce-a516-3fd3983520ee" dir="ltr"><td id=";:t^" class=""><strong>2014</strong></td><td id="=[Wd" class=""><strong>HTML5</strong> devient le standard officiel</td></tr></tbody></table></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0"><h2 id="f5fe7771-76e5-46a8-80ce-457dcd1be78f" style="display:inline-block">💻 Environnement de Développement</h2></summary><div class="indented"><aside class="block-color-yellow_background callout" data-notion-callout="" data-notion-callout-icon="⚠️" data-notion-callout-background="yellow_background" style="white-space:pre-wrap;display:flex" id="31efc421-ccb6-4bd2-8935-57f1dd1fc68c" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="⚠️"></span></div><div style="width:100%"><p id="4b25a3bc-7517-4f2b-bf46-5f5a0462e396" class="" dir="auto"><strong>Important :</strong> HTML n&#x27;est pas un langage de programmation !<br/>C&#x27;est un langage de <strong>balisage</strong> servant à structurer du texte et des liens dans une page web.</p></div></aside><h3 id="c3c15863-b831-44c7-b5eb-c83e4650cccf" class="" dir="auto">Outils de développement</h3><p id="62dabea5-810a-49df-8ceb-05e38e0ad43d" class="" dir="auto">Bien qu&#x27;il soit possible de coder en HTML dans un simple éditeur de texte (comme Notepad), nous utilisons aujourd&#x27;hui des <strong>IDE</strong> (<em>Integrated Development Environment</em> - Environnement de Développement Intégré).</p><h3 id="693b71d5-399a-4e05-a832-5d2c638e5e11" class="" dir="auto">Exemples d&#x27;IDE populaires :</h3><ul id="07fa2d6f-2e2c-4600-b026-adf2e19175d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Visual Studio Code</strong> (VS Code) - Gratuit et très populaire</li></ul><ul id="291b5610-a77b-4bc2-97f4-339491193f19" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Sublime Text</strong> - Léger et rapide</li></ul><ul id="228425d3-cb9b-4ed8-a5b2-fee73bc7ed57" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>WebStorm</strong> - Puissant mais payant</li></ul><ul id="76695f98-d31c-4e20-b4b2-a60808826b9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Brackets</strong> - Spécialisé pour le web</li></ul><ul id="b1b6edf5-3cc7-40d7-a55e-41cda70af44a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Atom</strong> - Open source</li></ul><h3 id="657a243d-d3a7-4d24-8d65-4fda1c257ee6" class="" dir="auto">Exemple de page HTML complète</h3><pre id="61219520-f881-4d01-b1f1-2a246cf78f93" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Mon Site Web&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Bienvenue sur mon site&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href=&quot;#accueil&quot;&gt;Accueil&lt;/a&gt; |
+            &lt;a href=&quot;#about&quot;&gt;À propos&lt;/a&gt; |
+            &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;Mon premier article&lt;/h2&gt;
+            &lt;p&gt;Le HTML est &lt;strong&gt;essentiel&lt;/strong&gt; pour créer des sites web.&lt;/p&gt;
+            &lt;p&gt;Il permet de structurer le contenu de manière &lt;em&gt;sémantique&lt;/em&gt;.&lt;/p&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2025 - Mon Site Web&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p id="28622f4f-96ef-8041-bf59-fe2e72b3e7a1" class="" dir="auto">
+</p><h3 id="28622f4f-96ef-8065-a56a-c8e20fe308c8" class="" dir="auto"><strong>Ressources utiles :</strong></h3><ul id="28622f4f-96ef-8069-b151-efb852f52098" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>MDN Web Docs</strong> - Documentation officielle complète pour HTML, CSS et JavaScript</li></ul><ul id="28622f4f-96ef-801e-9223-d00478f6416a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>W3Schools</strong> - Tutoriels et références avec exemples interactifs</li></ul><p id="28d22f4f-96ef-807c-83c0-ca3c978f9ebd" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="28622f4f-96ef-8029-9cc3-c9353df65695" style="display:inline-block"><strong>TD 1 — Les Listes</strong></h1></summary><div class="indented"><p id="28d22f4f-96ef-80c8-a6e1-d1bfbdbf163e" class="" dir="auto">En HTML il y a 3 méthodes pour définir des listes :</p><ul id="28d22f4f-96ef-80d5-b03d-ecc87837270b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Listes dites <strong>ordonnées → </strong>Les items seront numérotés par défaut avec 1,2,3…</li></ul><ul id="28d22f4f-96ef-804b-be95-dd3d80367547" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Listes dites <strong>non-ordonnées → </strong>Les items seront afficher en utilisant un puce </li></ul><ul id="28d22f4f-96ef-80e8-960e-e136148bd8ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Listes dites de <strong>descriptions → </strong>Les items n’ont ni puces ni numérotations, simple indentation</li></ul><p id="28d22f4f-96ef-8042-a190-ceb6f4452975" class="" dir="auto">
+</p><p id="28d22f4f-96ef-80b7-8c05-fd82fbb2032b" class="" dir="auto">Les liste ordonnées sont représenté par la balise <code><strong>&lt;ol&gt;</strong></code></p><figure id="28d22f4f-96ef-80b3-b0eb-d67f3e6e9f53" data-notion-code-syntax="html"><pre class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;ol&gt; 
+	&lt;li&gt; Chapitre 1 &lt;/li&gt;
+	&lt;li&gt; Chapitre 2 &lt;/li&gt;
+	&lt;li&gt; Chapitre 3 &lt;/li&gt;
+&lt;/ol&gt;
+</code></pre><figcaption>Exemple d’utilisation d’une liste ordonnée</figcaption></figure><p id="28d22f4f-96ef-8098-8011-dbcca7bf771c" class="" dir="auto">On aura en sortie une liste de la forme :</p><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="📄" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="28d22f4f-96ef-8056-9982-e7bf1dbaf36e" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="📄"></span></div><div style="width:100%"><ol type="1" id="28d22f4f-96ef-80de-8767-ddf865d937fa" class="numbered-list" start="1" dir="auto"><li>Chapitre 1</li></ol><ol type="1" id="28d22f4f-96ef-804d-8626-e9dd71a0b237" class="numbered-list" start="2" dir="auto"><li>Chapitre 2</li></ol><ol type="1" id="28d22f4f-96ef-8086-a231-c70759069200" class="numbered-list" start="3" dir="auto"><li>Chapitre 3</li></ol></div></aside><p id="28d22f4f-96ef-8004-a16e-ca5a979624df" class="" dir="auto">Les listes non ordonnées avec la balise <code><strong>&lt;ul&gt;</strong></code></p><figure id="28d22f4f-96ef-800e-a847-cb8db1c166ca" data-notion-code-syntax="html"><pre class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;ul&gt; 
+	&lt;li&gt; Chapitre 1 &lt;/li&gt;
+	&lt;li&gt; Chapitre 2 &lt;/li&gt;
+	&lt;li&gt; Chapitre 3 &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre><figcaption>Exemple d’utilisation d’une liste non ordonnée</figcaption></figure><p id="29022f4f-96ef-80db-a4d9-e7b2e1ab5648" class="" dir="auto">On aura en sortie une liste de la forme :</p><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="📄" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="29022f4f-96ef-8031-8902-c28d7f634631" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="📄"></span></div><div style="width:100%"><ul id="29022f4f-96ef-8034-b58e-e3b95ee8ce58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chapitre 1</li></ul><ul id="29022f4f-96ef-80bb-841f-c15430afc9c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chapitre 2</li></ul><ul id="29022f4f-96ef-8052-b22b-c5417d64df3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chapitre 3</li></ul></div></aside><p id="28d22f4f-96ef-803e-ad5e-e90c33e832b7" class="" dir="auto">Les listes de description sont utilisé avec <code><strong>&lt;dl&gt;</strong></code> (liste), <code><strong>&lt;dt&gt;</strong></code> (titres)  <code><strong>&lt;dd&gt;</strong></code> (données)</p><figure id="28d22f4f-96ef-8005-b94b-c7008798a030" data-notion-code-syntax="html"><pre class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;dl&gt;
+	&lt;dt&gt; Anglais &lt;/dt&gt;
+			&lt;dd&gt; Voix Passive&lt;/dd&gt;
+			&lt;dd&gt; TOEIC &lt;/dd&gt;
+	&lt;dt&gt; Mathématiques &lt;/dt&gt;
+			&lt;dd&gt; Logique &lt;/dd&gt;
+			&lt;dd&gt; Arithmétique &lt;/dd&gt;
+&lt;/dl&gt;</code></pre><figcaption>Exemple d’utilisation d’une liste de description</figcaption></figure><p id="29422f4f-96ef-80a3-a6cd-e9d2e2d9949d" class="" dir="auto">On aura en sortie une liste de la forme :</p><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="📄" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="29422f4f-96ef-803d-a506-e651f046ee28" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="📄"></span></div><div style="width:100%"><p id="29422f4f-96ef-8028-a698-f3cccd38208f" class="" dir="auto">Anglais<div class="indented"><p id="29422f4f-96ef-8058-b9d6-ef782b50fb91" class="" dir="auto">Voix Passive</p><p id="29422f4f-96ef-80bb-8ccd-e6c7d2a01e7a" class="" dir="auto">TOEIC</p></div></p><p id="29422f4f-96ef-8044-988c-ed8786823d60" class="" dir="auto">Mathématiques<div class="indented"><p id="29422f4f-96ef-8000-be07-fe82c8c8f390" class="" dir="auto">Logique</p><p id="29422f4f-96ef-80fc-b88b-c35a412620b8" class="" dir="auto">Arithmétique</p></div></p></div></aside><p id="28d22f4f-96ef-80c8-8fb5-f8d3c8c8922a" class="" dir="auto">On peut utiliser plusieurs types de listes en même temps et donc créer une <strong>listes imbriquées</strong></p><figure id="29422f4f-96ef-80e5-a61b-e232bb48e222" data-notion-code-syntax="html"><pre class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;ol&gt;
+    &lt;li&gt; Semestre 1
+        &lt;ul&gt;
+            &lt;li&gt;ue 1&lt;/li&gt;
+            &lt;li&gt;ue 2&lt;/li&gt;
+            &lt;li&gt;ue 3&lt;/li&gt;
+            &lt;li&gt;sae 4&lt;/li&gt;
+
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+        Semestre 2
+        &lt;ul&gt;
+            &lt;li&gt;ue 4&lt;/li&gt;
+            &lt;li&gt;ue 5&lt;/li&gt;
+            &lt;li&gt;ue 6&lt;/li&gt;
+
+        &lt;/ul&gt;
+    &lt;/li&gt;
+
+&lt;/ol&gt;</code></pre><figcaption>Exemple de liste imbriqué</figcaption></figure><p id="29422f4f-96ef-80a1-b58f-c3dea6c43caf" class="" dir="auto">Ce qui produira l’affichage suivant :</p><aside class="block-color-gray_background callout" data-notion-callout="" data-notion-callout-icon="📄" data-notion-callout-background="gray_background" style="white-space:pre-wrap;display:flex" id="29422f4f-96ef-808d-8c76-d406a15bc2a3" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="📄"></span></div><div style="width:100%"><ol type="1" id="29422f4f-96ef-8036-9309-c2d172bf3733" class="numbered-list" start="1" dir="auto"><li>Semestre 1<ul id="29422f4f-96ef-80d8-994e-f553699ec641" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ue 1</li></ul><ul id="29422f4f-96ef-804f-b290-c89ae86b89fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ue 2</li></ul><ul id="29422f4f-96ef-8047-9ad3-cbc5c315460d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ue 3</li></ul><ul id="29422f4f-96ef-8046-9372-f775f722dce6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sae 4</li></ul></li></ol><ol type="1" id="29422f4f-96ef-8089-9bc0-d5d4bb4553b3" class="numbered-list" start="2" dir="auto"><li>Semestre 2<ul id="29422f4f-96ef-8010-92a5-f342ac1f7109" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ue 4</li></ul><ul id="29422f4f-96ef-80c4-b798-c4d77834b3c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ue 5</li></ul><ul id="29422f4f-96ef-8028-aeac-fc0064f257cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ue 6</li></ul></li></ol></div></aside><p id="29422f4f-96ef-8006-9d42-e4368e552b23" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="29422f4f-96ef-808a-8e5e-ea545abf7cb2" style="display:inline-block">TD 2 — Les Tableaux </h1></summary><div class="indented"><p id="29422f4f-96ef-80b7-9db1-d6bfcc07bcff" class="" dir="auto">
+</p><p id="29422f4f-96ef-8012-8b8b-d339eeee88a2" class="" dir="auto">En HTML pour créer un tableau on utilise <code><strong>&lt;table&gt;</strong></code><mark class="highlight-default" data-notion-highlight="default"><strong> </strong></mark><mark class="highlight-default" data-notion-highlight="default"> </mark></p><p id="29422f4f-96ef-804f-b24f-e36220f3f358" class="" dir="auto">Mais notre tableau est divisé en 2 parties :</p><ul id="29422f4f-96ef-80ba-871b-c873ef214b06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">L’en-tête représenté avec <code><strong>&lt;thead&gt;</strong></code><strong> </strong>où :<ul id="29422f4f-96ef-80eb-8db8-c6c60052c1a5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Pour déclarer une ligne on utilisera <code><strong>&lt;tr&gt;</strong></code><strong> , </strong>et pour créer une cellule on utilisera <code><strong>&lt;th&gt;</strong></code></li></ul></li></ul><ul id="29422f4f-96ef-8059-9665-d53e81c2afc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Et le corps (contenu) <code><strong>&lt;tbody&gt;</strong></code><strong> </strong><ul id="29422f4f-96ef-8016-8436-d37da3c377e9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Dans le corps on utilisera <code><strong>&lt;tr&gt;</strong></code> pour les lignes, et pour les cellule sa sera <code><strong>&lt;td&gt;</strong></code></li></ul></li></ul><figure id="29422f4f-96ef-8033-8b03-dde238897ad4" data-notion-code-syntax="html"><pre class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt; id&lt;/th&gt;
+            &lt;th&gt; nom&lt;/th&gt;
+            &lt;th&gt; age&lt;/th&gt;
+            &lt;th&gt; gender&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+    &lt;tr&gt;
+        &lt;td&gt; 1 &lt;/td&gt;
+        &lt;td&gt; Abou &lt;/td&gt;
+        &lt;td&gt; 18 &lt;/td&gt;
+        &lt;td&gt; male &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt; 2 &lt;/td&gt;
+        &lt;td&gt; Sousou &lt;/td&gt;
+        &lt;td&gt; 17 &lt;/td&gt;
+        &lt;td&gt; male &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre><figcaption>Exemple de creation d’un tableau</figcaption></figure><p id="29422f4f-96ef-803d-800b-d46f6227b743" class="" dir="auto">Par défaut les tableau n’ont aucun css et ont un affichage neutre.</p><p id="2a222f4f-96ef-8095-9d70-cfccdd206f89" class="" dir="auto">Il est possible de fusionner des cellules avec les attributs <code>colspan</code> pour les colonnes et <code>rowspan</code> pour les lignes</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2a222f4f-96ef-805e-b6dd-da398ca751f2" style="display:inline-block">TD 3 — Les Formulaires</h1></summary><div class="indented"><p id="2a222f4f-96ef-805b-b484-d29efd81f049" class="" dir="auto">Les formulaires permettent à un utilisateur <strong>d’envoyer des informations</strong> à un site web (par exemple : s’inscrire, se connecter, rechercher un produit, etc.).</p><p id="2a222f4f-96ef-80c0-b707-e8738070a179" class="" dir="auto">En HTML pour créer des Formulaire on utilise la balise <code>&lt;form&gt;</code> … <code>&lt;/form&gt;</code> .</p><p id="2a222f4f-96ef-8038-8e19-f5484802004a" class="" dir="auto">La balise <code>&lt;form&gt;</code> contient <strong>tous les éléments du formulaire</strong> (champs de texte, boutons, etc.).</p><p id="2a222f4f-96ef-80ad-a305-ff046169ac7f" class="" dir="auto">Elle possède <strong>2 attributs essentiels</strong> :</p><ul id="2a222f4f-96ef-809e-9e0e-cf138a3a1e1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>method</code>  qui par défaut est réglé sur <code>GET</code> <ul id="2a222f4f-96ef-8030-b20e-fd1971b3bf32" class="bulleted-list" dir="auto"><li style="list-style-type:circle">La méthode <code>GET</code>  fait passer les parametres du formulaire dans l’URL</li></ul><ul id="2a222f4f-96ef-8001-91f9-c8648ea9d7f8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">La méthode <code>POST</code> transmet les paramètres dans le corps de la requête HTTP, et non dans l&#x27;URL.</li></ul></li></ul><ul id="2a222f4f-96ef-8086-bff7-f53b1c45c789" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>action</code>  indique l&#x27;adresse (URL) du fichier ou de la page qui recevra les données du formulaire une fois celui-ci validé.</li></ul><p id="2a222f4f-96ef-80f3-948b-c601e312d1af" class="" dir="auto">
+</p><p id="2a222f4f-96ef-8082-b5c6-d3e54920970e" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Contenu :</span></strong></p><p id="2a222f4f-96ef-80a7-a59e-db7da7c0a597" class="" dir="auto">Entre les balises <code>&lt;form&gt;</code> on ajoute différents éléments pour recueillir des données :</p><ul id="2a222f4f-96ef-8071-9a9b-ef9012ab241d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Des balise <code>&lt;input type = &quot;&quot; name = &quot;&quot; id = &quot;&quot;&gt;</code>  qui est le champs principal pour recueillir des donnée<ul id="2a222f4f-96ef-80ab-a654-de6e0612972e" class="bulleted-list" dir="auto"><li style="list-style-type:circle">L’attribut <code>type</code>  donne le type du champ, il en existe plusieurs (<em>text, password, submit…)</em></li></ul><ul id="2a222f4f-96ef-80aa-a27a-d78f6151c0e9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">L’attribut <code>name</code> qui est le nom de notre input, on peut mettre ce que l’on veut mais toujours chercher à être cohérent. <strong><span style="border-bottom:0.05em solid">C’est aussi ce qui sera transmis à notre variable superglobal PHP </span></strong><code><strong><span style="border-bottom:0.05em solid">$_GET</span></strong></code><strong><span style="border-bottom:0.05em solid"> ou </span></strong><code><strong><span style="border-bottom:0.05em solid">$_POST</span></strong></code><strong><span style="border-bottom:0.05em solid"> dans en PHP</span></strong></li></ul><ul id="2a222f4f-96ef-800f-89c4-ddba641ce25f" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>id</code> c’est l’identifiant de notre balise</li></ul><ul id="2a222f4f-96ef-8041-9976-e2e4692343f0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">On peut rencontré aussi l’attribut <code>value</code>  est la valeur par défaut du champ ou le text à afficher</li></ul><p id="2a222f4f-96ef-80dc-bd13-f89e8ac16efa" class="" dir="auto">
+</p></li></ul><ul id="2a222f4f-96ef-80bd-b1d5-dbf1d181813e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Des balise <code>&lt;label for = &quot;id de l&#x27;input&quot;&gt;</code> … <code>&lt;/label&gt;</code>qui sert à décrire un champ du formulaire pour une meilleure lisibilité et accessibilité<ul id="2a222f4f-96ef-80e6-b43f-fd216d220160" class="bulleted-list" dir="auto"><li style="list-style-type:circle">L’attribut <code>for</code>  sert à pointer vers l’input à décrire <strong><span style="border-bottom:0.05em solid">ATTENTION on met bien l’</span></strong><code><strong><span style="border-bottom:0.05em solid">id</span></strong></code><strong><span style="border-bottom:0.05em solid"> de l’input et non le</span></strong><code><strong><span style="border-bottom:0.05em solid">name</span></strong></code></li></ul></li></ul></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2a922f4f-96ef-8094-bdf1-e56acbf5f4a6" style="display:inline-block">TD 4 — Les Liens Hypertextes et Images</h1></summary><div class="indented"><p id="2a922f4f-96ef-8058-aba7-d22b79c9a098" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Liens hypertextes</span></strong></p><p id="2a222f4f-96ef-80e5-9c8b-da1b0b20dcee" class="" dir="auto">En HTML, les <strong>liens hypertextes</strong> sont représentés avec les balises <code>&lt;a&gt;...&lt;/a&gt;</code> .</p><p id="2a922f4f-96ef-808d-9d12-c0939034d989" class="" dir="auto">Cette balise prend principalement les attributs suivants :</p><ul id="2a922f4f-96ef-80f0-b5c1-deafcb780787" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>href</code>  L’objet vers lequel notre balise pointera (fichier avec un chemin relatif, site, objet sur notre site etc …</li></ul><ul id="2a922f4f-96ef-8078-97bc-f660832c9d9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>target</code> qui lorsque il est egal à <ul id="2a922f4f-96ef-8090-852f-fd70d662bc95" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>parent</code> ouvre le lien sur la page ouverte </li></ul><ul id="2a922f4f-96ef-8027-ac45-f5816998133b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><code>blank</code> ouvre le lien sur une nouvelle page</li></ul></li></ul><p id="2a922f4f-96ef-800f-9286-c28d98ed3ffa" class="" dir="auto">
+</p><p id="2a922f4f-96ef-8066-a3f7-c23e83ff7da1" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Images</span></strong></p><p id="2a922f4f-96ef-805f-a19c-c33bdd3741e3" class="" dir="auto">Les <strong>images </strong>sont affichés avec la balise <code>&lt;img&gt;</code> qui prend les attributs suivants :</p><ul id="2a922f4f-96ef-8084-876f-e2e8ad4d21d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>src</code> la source de l’image (fichier ou lien)</li></ul><ul id="2a922f4f-96ef-8072-826b-d2eec68b0f0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>alt</code> texte alternatif</li></ul><ul id="2a922f4f-96ef-8062-bc4f-ef2f74e058fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>widht</code> et <code>height</code> respectivement la largeur et la hauteur de l’image</li></ul><p id="2a922f4f-96ef-80ea-9241-f55f6613ce6b" class="" dir="auto">
+</p><p id="2a922f4f-96ef-8095-adce-c0341599033a" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Zone image cliquable</span></strong></p><p id="2a922f4f-96ef-8017-9815-cd2d59fe7e9c" class="" dir="auto">Dans mon image je peux créer des <strong>zones cliquables </strong>qui sont de forme <strong>rectangulaire , circulaire </strong>ou <strong>polygonal </strong>pour se faire lorsque qu’on creer une image on ajoute les attributs <code>id</code> et <code>map</code></p><p id="2a922f4f-96ef-8052-a24e-fe765a7bb11a" class="" dir="auto">
+</p><p id="2a922f4f-96ef-8050-9b2c-c984714419ad" class="" dir="auto">
+</p><p id="2a922f4f-96ef-8034-9e48-ca8e04d11db2" class="" dir="auto">
+</p><p id="2a922f4f-96ef-801f-aae9-fc8cd9d7f41a" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2b022f4f-96ef-8037-8ceb-d0b816cf0afe" style="display:inline-block">TD 5 — CSS et Mise en forme</h1></summary><div class="indented"><p id="2b022f4f-96ef-809a-b8aa-f148f8584e6f" class="" dir="auto"><strong>CSS </strong>pour <strong>Cascading Style Sheets </strong>(Feuilles de Styles en Cascades)</p><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="2b022f4f-96ef-8028-8d0d-debf39763d46" style="display:inline-block">Généralités : </h3></summary><div class="indented"><p id="2b022f4f-96ef-805d-bb74-dfa95bd7f229" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Définitions :</span></strong></p><p id="2b022f4f-96ef-8009-9f92-c45f9e4f036f" class="" dir="auto">Le CSS est un “langage” qui décrit comment les éléments HTML seront disposés</p><p id="2b022f4f-96ef-80d8-bf07-fb7f0911887d" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">3 façons d’integrer du CSS sur une page</span></strong></p><ul id="2b022f4f-96ef-8020-96e6-cb5b93441373" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Directement dans la balise</strong><pre id="2b022f4f-96ef-808e-9978-f4f4797bf745" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;h1 style = &quot;border : 1px solid blue;&quot;&gt; Titre &lt;/h1&gt;</code></pre></li></ul><p id="2b022f4f-96ef-80af-be90-c43f2bd4323c" class="" dir="auto">
+</p><ul id="2b022f4f-96ef-80e1-bb0e-d67272d76f92" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Entre les balises </strong><code>&lt;style&gt; … &lt;/style&gt;</code>  <strong>directement dans l’entête su HTML</strong><pre id="2b022f4f-96ef-8023-b073-d66ce5828611" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    
+    &lt;title&gt;Ma première page&lt;/title&gt;
+    
+    &lt;style&gt; 
+	    le code css 
+    &lt;/style&gt;
+    
+&lt;/head&gt;</code></pre></li></ul><p id="2b022f4f-96ef-80ab-879b-ecdf14d8acba" class="" dir="auto">
+</p><ul id="2b022f4f-96ef-8025-aa46-f1864571f7e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Avec un fichier extérieur à la page web</strong><pre id="2b022f4f-96ef-8061-acae-d3049543e56d" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ma première page&lt;/title&gt;
+    &lt;link href=&quot;cheminr relatif&quot; rel=&quot;stylesheet&quot; &gt;
+&lt;/head&gt;</code></pre></li></ul><p id="2b022f4f-96ef-80b4-bdf5-c2e6bb32cc24" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0"><h3 id="2b022f4f-96ef-80c6-8a90-deadb0b430c4" style="display:inline-block">Balises sémantiques</h3></summary><div class="indented"><p id="2b022f4f-96ef-80f8-92d0-e8930910d8df" class="" dir="auto">Une <strong>balise sémantique</strong> indique le <strong>rôle</strong> du contenu qu’elle renferme.</p><p id="2b022f4f-96ef-80df-b8fc-d6e75a12992c" class="" dir="auto">Elle permet :</p><ul id="2b022f4f-96ef-80f4-a25f-f5f63ee5d603" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Une meilleure compréhension du document par les navigateurs et moteurs de recherche</li></ul><ul id="2b022f4f-96ef-80a7-89dc-ca511a6744b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Une meilleure accessibilité aux personnes utilisant des lecteurs d’écran</li></ul><ul id="2b022f4f-96ef-8030-8d8b-f3dc5be9e2fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un code plus organisé pour les développeurs</li></ul><h3 id="2b022f4f-96ef-808f-a94d-ed919c21dfe9" class="" dir="auto"><strong>🏗️ Les balises de structure principales</strong></h3><hr id="2b022f4f-96ef-8000-90b6-f3af61cee402" dir="auto"/><p id="2b022f4f-96ef-804f-a0ad-e9eb982d36ee" class="" dir="auto"><code><strong>&lt;header&gt;</strong></code></p><ul id="2b022f4f-96ef-8079-a4c2-cd3eeab178a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Représente l’en-tête d’une page ou d’une section</li></ul><ul id="2b022f4f-96ef-80b8-8edc-ce11f912fcd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contient généralement le logo, le titre, des liens importants, une barre de recherche</li></ul><ul id="2b022f4f-96ef-808a-aa1b-e79c71157e38" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Peut exister plusieurs fois (par section)</li></ul><pre id="2b022f4f-96ef-80c9-94f4-cee8797f792f" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;header&gt;
+  &lt;h1&gt;Mon Site&lt;/h1&gt;
+&lt;/header&gt;</code></pre><p id="2b022f4f-96ef-80cc-aac2-f51d243fa82c" class="" dir="auto"><code><strong>&lt;nav&gt;</strong></code></p><ul id="2b022f4f-96ef-8070-b72a-f3cebf91dcc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Zone réservée à la <strong>navigation</strong></li></ul><ul id="2b022f4f-96ef-801e-a395-cc3c4bdadf7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Regroupe les liens essentiels du site</li></ul><pre id="2b022f4f-96ef-80d2-b158-e62da249cc83" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#accueil&quot;&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre><p id="2b022f4f-96ef-808b-9fa5-c03070e929cd" class="" dir="auto"><code><strong>&lt;main&gt;</strong></code></p><ul id="2b022f4f-96ef-8095-b242-fc6a3035d4db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Représente le <strong>contenu principal</strong> de la page</li></ul><ul id="2b022f4f-96ef-80dc-9f97-ff074b9528f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Unique : <strong>un seul &lt;main&gt; par page</strong></li></ul><pre id="2b022f4f-96ef-8014-9a63-ec66da05ccd8" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;main&gt;
+  &lt;h2&gt;Contenu principal&lt;/h2&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/main&gt;</code></pre><p id="2b022f4f-96ef-80e2-93e9-fdb916e31483" class="" dir="auto"><code><strong>&lt;section&gt;</strong></code></p><ul id="2b022f4f-96ef-8057-9d7d-f388ff2d51c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contenu thématique d’une page</li></ul><ul id="2b022f4f-96ef-80d3-a006-f05aee2fa7e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chaque section doit idéalement comporter un titre (&lt;h2&gt; à &lt;h6&gt;)</li></ul><pre id="2b022f4f-96ef-80cc-b63e-efef7640f8ea" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;section&gt;
+  &lt;h2&gt;Nos Services&lt;/h2&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/section&gt;</code></pre><p id="2b022f4f-96ef-80e6-8cce-f04601d1044f" class="" dir="auto"><code><strong>&lt;article&gt;</strong></code></p><ul id="2b022f4f-96ef-806c-b52c-cd1d389766f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contenu <strong>autonome</strong> et réutilisable indépendamment<ul id="2b022f4f-96ef-8032-9f89-c54434520a46" class="bulleted-list" dir="auto"><li style="list-style-type:circle">exemple : article de blog, fiche produit, annonce…</li></ul></li></ul><pre id="2b022f4f-96ef-8088-82cc-d275da9c4ac7" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;article&gt;
+  &lt;h2&gt;Actu&lt;/h2&gt;
+  &lt;p&gt;...&lt;/p&gt;
+&lt;/article&gt;</code></pre><p id="2b022f4f-96ef-805a-bbfd-f09455dcddbe" class="" dir="auto"><code><strong>&lt;footer&gt;</strong></code></p><ul id="2b022f4f-96ef-80a9-bb1d-f8f390270620" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pied de page ou de section</li></ul><ul id="2b022f4f-96ef-8086-8961-dd82f3c70985" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contient souvent : mentions légales, coordonnées, copyright…</li></ul><pre id="2b022f4f-96ef-80ee-aa2e-f8e184abbbc7" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;footer&gt;
+  &lt;p&gt;© 2025 — Tous droits réservés&lt;/p&gt;
+&lt;/footer&gt;
+</code></pre><p id="2b022f4f-96ef-8042-918e-e9a8b633283e" class="" dir="auto">
+</p><p id="2b022f4f-96ef-80ab-b09f-f0318f529bb6" class="" dir="auto">🧱 <strong>Exemple de structure complète :</strong></p><pre id="2b022f4f-96ef-807c-af4f-c0fa3d486dc3" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;header&gt;
+  &lt;h1&gt;Mon Site&lt;/h1&gt;
+  &lt;nav&gt;Menu&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Présentation&lt;/h2&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;article&gt;
+    &lt;h2&gt;Dernière actualité&lt;/h2&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;aside&gt;
+    &lt;p&gt;Complément d&#x27;information&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Contact • Mentions Légales&lt;/p&gt;
+&lt;/footer&gt;</code></pre></div></details></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2b722f4f-96ef-8039-8b7c-e9d192f0bc53" style="display:inline-block">TD 6 — Le DOM</h1></summary><div class="indented"><p id="2b722f4f-96ef-80be-9176-f56c7e0ba734" class="" dir="auto"><strong>DOM </strong>pour <strong>Document Object Model </strong>c&#x27;est le lien entre le code que vous écrivez (HTML) et ce que le navigateur affiche réellement.</p><p id="2b722f4f-96ef-808f-9f43-e344a4b8e484" class="" dir="auto">Imaginez que votre code HTML est un <strong>plan d&#x27;architecte</strong> 📐. Le navigateur lit ce plan et construit un modèle en mémoire pour savoir quoi afficher : ce modèle, c&#x27;est le <strong>DOM</strong>.</p><p id="2b722f4f-96ef-8056-90af-dd1dacf7b1f4" class="" dir="auto">Pour répondre à votre demande de schéma, le DOM est organisé comme un <strong>arbre généalogique</strong>.</p><p id="2b722f4f-96ef-8026-a432-db963e2be892" class="" dir="auto">Voici les concepts clés de cette structure :</p><ul id="2b722f4f-96ef-801d-b13e-c467888d4682" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>La Racine (Root) :</strong> C&#x27;est l&#x27;élément <code>&lt;html&gt;</code> qui contient tout le reste.</li></ul><ul id="2b722f4f-96ef-804c-b835-ccc59ace5e78" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Les Branches :</strong> Ce sont les éléments comme <code>&lt;body&gt;</code> ou <code>&lt;head&gt;</code>.</li></ul><ul id="2b722f4f-96ef-80a5-bfc8-fec4f6f0163a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Les Feuilles (Leaves) :</strong> Ce sont souvent les éléments de contenu final, comme un texte dans un paragraphe <code>&lt;p&gt;</code>.</li></ul><p id="2b722f4f-96ef-8008-b9f7-e71f8109c18b" class="" dir="auto"><strong><span style="border-bottom:0.05em solid">Exemple :</span></strong></p><pre id="2b722f4f-96ef-8063-ab36-cf6ef9dbe959" class="code code-wrap" data-notion-code-syntax="html"><code class="language-html" style="white-space:pre-wrap;word-break:break-all">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;Mon Exemple DOM&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bonjour le Monde!&lt;/h1&gt;
+    &lt;p&gt;Ceci est un paragraphe.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><figure id="2b722f4f-96ef-801e-8cc2-d88f40e111f5" class="image" style="text-align:center" data-notion-image="4ace4e64-48ae-4833-b37e-932e411e8dda.png" dir="ltr"><a href="4ace4e64-48ae-4833-b37e-932e411e8dda.png"><img style="width:413.6585365853659px" src="4ace4e64-48ae-4833-b37e-932e411e8dda.png"/></a><figcaption>Illustration du DOM</figcaption></figure><p id="2b722f4f-96ef-8050-9b23-fddc78c55eec" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2be22f4f-96ef-80cd-86f2-decdceec1655" style="display:inline-block">TD 7 — Accessibilité</h1></summary><div class="indented"><p id="2be22f4f-96ef-8000-a8dd-da6c454f3273" class="" dir="auto">Pour avoir une page web HTML qui obéit aux règles du W3C et d’accessibilité elle doit suivre <strong>4 principes, et 12 règles. </strong>elle doit être<strong> :</strong></p><ul id="2be22f4f-96ef-8005-a72d-e738751ed822" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Perceptible</span></strong> </li></ul><p id="2be22f4f-96ef-80e3-9289-ca854d0631d5" class="" dir="auto"> Ex : Tout élément non textuel doit pouvoir trouver une alternative </p><p id="2be22f4f-96ef-8045-ad07-da095e12d9e2" class="" dir="auto"><code>&lt;img …alt = &quot;... &quot;&gt; </code></p><ul id="2be22f4f-96ef-804c-b2d4-c0c71455acbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Compréhensible</span></strong></li></ul><p id="2be22f4f-96ef-80b4-906e-e95baacd34d6" class="" dir="auto">Ex : Contenue lisible pas d’acronyme indéfini par exemple</p><ul id="2be22f4f-96ef-80ee-abe0-ca2b2da80009" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Utilisable</span></strong></li></ul><p id="2be22f4f-96ef-808a-8d01-cc69e0448084" class="" dir="auto">Ex: Navigation au clavier, zone cliquable élargie…</p><ul id="2be22f4f-96ef-809b-942b-d6861e1feb9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Robuste</span></strong></li></ul><p id="2be22f4f-96ef-800c-bcd5-fa18e3acbbfd" class="" dir="auto">Ex : Le code est compatible avec les agents de lectures</p><p id="2be22f4f-96ef-80d9-bc32-d815c9d0eaa2" class="" dir="auto">Chaque principes apporte plusieurs règles (quelques exemples cités en parenthèses)</p><h3 id="2be22f4f-96ef-80f3-878c-c67bb7b81257" class="" dir="auto"><strong>✔️ Niveaux d’accessibilité WCAG : A, AA, AAA</strong></h3><p id="2be22f4f-96ef-80b9-8484-cce2fdbe9224" class="" dir="auto"><strong>A — Niveau minimum</strong></p><p id="2be22f4f-96ef-8028-891d-ef3ccc8eed23" class="" dir="auto">Respect des règles essentielles pour rendre le site utilisable : alternatives textuelles, navigation clavier, structure correcte. C’est le strict minimum pour éviter l’inaccessibilité.</p><p id="2be22f4f-96ef-80f8-b680-f88f6bae3e1b" class="" dir="auto"><strong>AA — Niveau recommandé / standard légal</strong></p><p id="2be22f4f-96ef-802a-ad60-dff3c1eabbf2" class="" dir="auto">Exigé pour les sites publics en Europe. Améliore le contraste, la lisibilité, la compréhension et l’adaptabilité du contenu. C’est le niveau visé par la majorité des sites professionnels.</p><p id="2be22f4f-96ef-80e0-a604-e7a80d0095b4" class="" dir="auto"><strong>AAA — Niveau maximal</strong></p><p id="2be22f4f-96ef-80f0-8291-f95cef797992" class="" dir="auto">Critères les plus stricts concernant lisibilité, contrastes, compréhension et alternatives complètes. Très difficile à atteindre pour un site entier ; généralement réservé à des pages spécifiques.</p><p id="2be22f4f-96ef-805c-b46e-e92ce4e3784d" class="" dir="auto"><strong>Résumé</strong></p><ul id="2be22f4f-96ef-8091-888f-d3001222326f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A</strong> : base indispensable</li></ul><ul id="2be22f4f-96ef-8028-90c5-e3d42403265b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>AA</strong> : niveau professionnel et légalement requis</li></ul><ul id="2be22f4f-96ef-801d-b323-f8c7e6ad8b3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>AAA</strong> : niveau avancé, rarement appliqué partout</li></ul><p id="2c522f4f-96ef-8010-a2cf-c5c39f2d5318" class="" dir="auto">
+</p></div></details><details open="" class="" dir="auto"><summary style="font-weight:600;font-size:1.875em;line-height:1.3;margin:0"><h1 id="2c522f4f-96ef-8087-851e-f57f829e3885" style="display:inline-block">TD 8 — JavaScript</h1></summary><div class="indented"><p id="2c522f4f-96ef-805d-9794-d7374dae5dbf" class="" dir="auto"><strong>JavaScript est un langage de programmation interprété utilisé principalement dans les pages web pour rendre le contenu interactif.</strong></p><p id="2c522f4f-96ef-8074-969f-ee2a2ccfbef8" class="" dir="auto">Il permet de modifier le HTML et le CSS en temps réel, de réagir aux actions de l’utilisateur (clics, formulaires, animations), et de communiquer avec des serveurs pour charger ou envoyer des données sans recharger la page.</p><p id="2c522f4f-96ef-807f-b1e1-e75ba8d6430d" class="" dir="auto">C’est grâce à JavaScript que les sites modernes peuvent être dynamiques, interactifs et réactifs.</p><p id="2c522f4f-96ef-80a5-8327-c3701b0f6564" class="" dir="auto">Il existe une organisation qui est standardise le langage :<strong> ECMA</strong></p></div></details><p id="2c522f4f-96ef-800c-9893-cf68e1bd7486" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
