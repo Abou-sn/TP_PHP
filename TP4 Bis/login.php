@@ -28,6 +28,6 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') { //si
         }
     }
 } else {
-    header('Location: accueil.php?error==1001');
+    header('Location: accueil.php?error=1001');
     exit();
 }
