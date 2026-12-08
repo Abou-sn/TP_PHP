@@ -17,7 +17,12 @@ if (isset($_GET['error'])) {
             break;
         case 1002 :
             echo "<p>Le login ou le mdp est incorrect</p>";
+            break;
 
 
     }
+}
+
+if (isset($_GET['deconnexion'])) {
+        echo "<h1>Vous etes bien déconnecté, Vous pouvez vous reconnecter</h1>";
 }

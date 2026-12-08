@@ -6,12 +6,18 @@ if (isset($_SESSION['login'])){
         echo "<p>Bienvenue sur le site Admin</p>";
         echo "<p>Toi t'est le boss</p>";
     }
-    if ($login == "user"){
+    elseif ($login == "user"){
         echo "<p>Bienvenue sur le site User</p>";
         echo "<p>Toi t'est un user lambda</p>";
     }
-    if ($login == "toto"){
+    elseif ($login == "toto"){
         echo "<p>Bienvenue sur le site Toto</p>";
         echo "<p>Toi t'est juste Toto...</p>";
     }
+} else{
+    header("location:accueil.php?error=2");
 }
+
+
+
+echo "<a href='logout.php' style='color: #eb5757 ; font-weight: bold'>Déconnexion</a>";

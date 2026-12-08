@@ -6,7 +6,7 @@ echo "<label for='nbColonnes'>Colonnes</label>";
 echo "<input id='nbColonnes' type='number' min='0' max='20' placeholder='Nombre de colonnes' name='nbColonnes'>";
 
 echo "<label for='nbLignes'>Lignes</label>";
-echo "<input id='nbLignes' type='number' min='0' max='20' placeholder='Nombre de lignes' name='nbLignes'>";
+echo "<input id='nbLignes' type='number' min='0' max='20' placeholder='Nombre de lignes' name='nbLignestest'>";
 
 echo "<label for='couleur'>Couleurs</label>";
 echo "<input id='couleur' type='color' name='couleur'>";
@@ -16,8 +16,8 @@ echo "<input id='valider' type='submit' name='Valider' value='Valider'>";
 
 echo "</form>";
 
-if (isset($_POST['nbColonnes'],$_POST['nbLignes'],$_POST['couleur'])){
-    $nbLignes = $_POST['nbLignes'];
+if (isset($_POST['nbColonnes'],$_POST['nbLignestest'],$_POST['couleur'])){
+    $nbLignes = $_POST['nbLignestest'];
     $nbColonnes = $_POST['nbColonnes'];
     $color = $_POST['couleur'];
 
