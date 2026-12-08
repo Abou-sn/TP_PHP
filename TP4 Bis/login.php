@@ -1,6 +1,6 @@
 <?php
-if($_SERVER['REQUEST_METHOD'] == 'POST') { //si
-    if(isset($_POST['login'],$_POST['password'])) {
+if($_SERVER['REQUEST_METHOD'] == 'POST') { //si on essaye d'acceder à la page sans passer par le form
+    if(!empty($_POST['login']) && !empty($_POST['password']) ) {
         $login = $_POST['login'];
         $password = sha1($_POST['password']);
 
@@ -14,6 +14,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') { //si
         $ok=mysqli_stmt_bind_param($req_prepare,'ss',$login,$password);
         $ok=mysqli_stmt_execute($req_prepare);
         $result=mysqli_stmt_get_result($req_prepare);
+
         if(mysqli_num_rows($result) == 1) {
             session_start();
             $_SESSION['login'] = $login;
